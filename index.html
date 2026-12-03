@@ -405,6 +405,83 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
 .kk-item.editing { background: var(--soft); border-radius: 10px; }
 .kk-list .month { margin-bottom: 18px; }
 
+/* ===== デイリーギフトの記録 =====
+   --rare（レアの金色）は「レア」という意味を持つ色なので、テーマ色に関係なく固定 */
+:root { --rare: #e0a100; }
+/* 景品のアイコン。ダイヤとポケサブレは個数ちがいがあるので、右下に小さく「×20」 */
+.gf-ico { position: relative; display: inline-block; width: 30px; height: 30px; flex-shrink: 0; }
+.gf-ico svg { display: block; width: 100%; height: 100%; }
+.gf-ico b {
+  position: absolute; right: -8px; bottom: -5px; padding: 0 3px; border-radius: 6px;
+  font-size: 10px; font-weight: 700; line-height: 1.35; white-space: nowrap;
+  background: var(--card); color: var(--text); box-shadow: 0 0 0 1px var(--line);
+}
+/* 上の「レア6枠 実績」 */
+.gf-rare { text-align: center; border-color: color-mix(in srgb, var(--rare) 50%, var(--line)); }
+.gf-rare-title { color: var(--strong); font-size: 16px; margin-bottom: 10px; }
+.gf-rare-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.gf-rare-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0 6px; border-radius: 12px; background: var(--soft); }
+.gf-rare-cell .gf-ico { width: 32px; height: 32px; }
+.gf-rare-cell .cnt { font-size: 19px; line-height: 1.2; }
+.gf-rare-cell .cnt small { margin-left: 1px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.gf-rare-cell.hit { background: color-mix(in srgb, var(--rare) 18%, var(--card)); }
+/* 開け閉めできる「累計詳細」 */
+.gf-detail { padding: 0; }
+.gf-detail summary { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; color: var(--strong); cursor: pointer; list-style: none; }
+.gf-detail summary::-webkit-details-marker { display: none; }
+.gf-detail summary::after { content: "▾"; color: var(--muted); transition: transform .2s; }
+.gf-detail[open] summary::after { transform: rotate(180deg); }
+.gf-list { padding: 0 14px 8px; }
+.gf-tot { padding: 0 0 8px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.gf-line { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.gf-line .nm { flex: 1; min-width: 0; font-size: 14px; }
+.gf-line .ct { font-size: 15px; white-space: nowrap; }
+.gf-line .pc { width: 3.4em; text-align: right; font-size: 12px; font-weight: 700; color: var(--muted); }
+.gf-line.zero { opacity: .45; }
+.gf-line.rare .nm::after { content: " 👑"; font-size: 12px; }
+/* 読み取りボタンと、景品を選ぶ欄 */
+.gf-ocr { margin-top: 2px; }
+#gfOcrStatus { min-height: 1.4em; margin: 4px 0 8px; text-align: center; }
+#gfOcrStatus.err { color: var(--danger); }
+#gfOcrStatus.ok { color: var(--ok); }
+.gf-form-head { color: var(--strong); font-size: 15px; }
+.gf-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+.gf-pick button {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px 6px;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--card);
+  font-size: 12px; font-weight: 700; line-height: 1.3;
+}
+.gf-pick .gf-ico b { display: none; }   /* 個数は下の名前に書いてあるので、アイコンの「×20」は出さない */
+.gf-pick button.rare { border-color: color-mix(in srgb, var(--rare) 45%, var(--line)); }
+.gf-pick button.on { border-color: var(--strong); background: var(--soft); color: var(--strong); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent); }
+.gf-form .btnrow { margin-top: 14px; }
+.gf-form .btnrow .primary { flex: 1; }
+/* ギフトのカレンダー（ます目の表） */
+.gf-cal { padding: 10px 10px 12px; }
+.gf-calhead { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 6px; }
+.gf-calhead span { min-width: 7.5em; text-align: center; font-size: 17px; color: var(--strong); }
+.gf-calhead button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--strong); font-size: 18px; line-height: 1; }
+.gf-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.gf-grid .wd { padding: 4px 0; background: var(--soft); text-align: center; font-size: 13px; font-weight: 700; color: var(--strong); }
+.gf-grid .wd.sun { color: var(--danger); }
+.gf-grid .wd.sat { color: var(--exp); }
+.gf-grid .gd {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 50px; padding: 14px 0 4px; border: none; border-radius: 0; background: var(--card);
+}
+.gf-grid .gd .d { position: absolute; top: 2px; left: 4px; font-size: 11px; font-weight: 700; line-height: 1.2; color: var(--muted); }
+.gf-grid .gd.today .d { color: var(--on-strong); background: var(--strong); border-radius: 6px; padding: 0 4px; left: 2px; }
+.gf-grid .gd.rare { background: color-mix(in srgb, var(--rare) 16%, var(--card)); }
+.gf-grid .gd.sel { box-shadow: inset 0 0 0 2px var(--strong); }
+.gf-grid .gd.future { opacity: .4; }
+.gf-grid .gd.blank { pointer-events: none; }
+.gf-grid .gd .gf-ico { width: 26px; height: 26px; }
+.gf-grid .gd:active:not(.future) { filter: brightness(.95); }
+/* 日付ページの「🎁 デイリーギフト：ダイヤ ×20」 */
+.daygift { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; }
+.daygift .gf-ico { width: 20px; height: 20px; }
+.daygift .gf-ico b { display: none; }
+
 /* ===== 下の固定タブ ===== */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
@@ -420,7 +497,8 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
   padding: 4px 0; color: var(--muted);
 }
 .tabbar button .ico { font-size: 20px; line-height: 1.2; }
-.tabbar button .lbl { font-size: 11px; font-weight: 700; }
+/* タブが6つあるので、「タイムライン」が2行に割れないよう少し詰める */
+.tabbar button .lbl { font-size: 10.5px; font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
 .tabbar button.on { color: var(--strong); }
 
 /* ===== スクショの拡大表示 ===== */
@@ -508,6 +586,7 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
       <div class="daytitle">
         <div class="label"><span id="dayLabel"></span><span id="dayBadge" class="badge" hidden></span></div>
         <div class="moonline small muted" id="dayMoon"></div>
+        <div class="daygift small muted" id="dayGift" hidden></div>
         <button class="chip" id="goToday" hidden>今日にもどる</button>
       </div>
       <button class="arrow" id="nextDay" aria-label="次の日">▶</button>
@@ -568,7 +647,8 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
     <!-- 記録する欄 -->
     <div class="card kk-form" id="kkForm">
       <div class="seg" id="kkKindSeg">
-        <button data-kind="in" class="on">🌙 もらった</button>
+        <button data-kind="in" class="on">🌙 リサーチ</button>
+        <button data-kind="katamari">💠 かたまり</button>
         <button data-kind="out">🛒 使った</button>
       </div>
 
@@ -578,6 +658,12 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
         <label class="kk-row"><span class="kk-exp">リサーチEXP</span><input type="text" inputmode="numeric" id="kkExp" placeholder="0" autocomplete="off" /></label>
         <label class="kk-row"><span class="kk-shard">ゆめのかけら</span><input type="text" inputmode="numeric" id="kkShards" placeholder="0" autocomplete="off" /></label>
         <label class="kk-check"><input type="checkbox" id="kkMaxed" /><span>リサーチランクがカンストしている<br /><span class="muted">（リサーチEXP もゆめのかけらに変わる）</span></span></label>
+      </div>
+
+      <!-- ゆめのかたまりを使って（砕いて）もらったかけら -->
+      <div id="kkKatamariBox" hidden>
+        <label class="kk-row"><span class="kk-shard">ゆめのかけら</span><input type="text" inputmode="numeric" id="kkKatamari" placeholder="0" autocomplete="off" /></label>
+        <p class="note">ゆめのかたまりを使ったときに、ゲームに出た「ゆめのかけら」の数を入れてください。メモに S・M・L を選んでおくと、あとで見分けられます。</p>
       </div>
 
       <div id="kkOutBox" hidden>
@@ -590,6 +676,9 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
         <option value="進化"></option>
         <option value="アメを使って育成"></option>
         <option value="ショップ"></option>
+        <option value="ゆめのかたまりS"></option>
+        <option value="ゆめのかたまりM"></option>
+        <option value="ゆめのかたまりL"></option>
       </datalist>
       <label class="kk-row"><span>日付</span><input type="date" id="kkDate" /></label>
 
@@ -604,6 +693,53 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
 
     <div class="kk-list" id="kkList"></div>
     <p class="note" style="text-align:center">記録の行を押すと、直したり消したりできます。<br />スクショは読み取りに使うだけで、保存はしません。</p>
+  </section>
+
+  <!-- ===== デイリーギフトの記録 ===== -->
+  <section id="view-gift" class="view" hidden>
+    <h2>🎁 デイリーギフト</h2>
+
+    <!-- 1年間で、レアな6種類が何回当たったか -->
+    <div class="card gf-rare">
+      <div class="gf-rare-title">👑 <span id="gfRareYear"></span>年のレア6枠 実績</div>
+      <div class="gf-rare-grid" id="gfRare"></div>
+    </div>
+
+    <!-- 押すと開く：15通りぜんぶの回数 -->
+    <details class="card gf-detail">
+      <summary><span>📊 年間の累計詳細（<span id="gfYearLabel"></span>）</span></summary>
+      <div class="gf-list" id="gfYearList"></div>
+    </details>
+    <details class="card gf-detail">
+      <summary><span>🗓 当月の累計詳細（<span id="gfMonthLabel2"></span>）</span></summary>
+      <div class="gf-list" id="gfMonthList"></div>
+    </details>
+
+    <button class="btn kk-ocr gf-ocr" id="gfOcrBtn">📷 スクショアップロード</button>
+    <div class="small muted" id="gfOcrStatus"></div>
+
+    <!-- 読み取ったあと／カレンダーの日を押したときに出る「この日のギフト」 -->
+    <div class="card gf-form" id="gfForm" hidden>
+      <div class="gf-form-head">🎁 この日のギフト</div>
+      <label class="kk-row"><span>日付</span><input type="date" id="gfDate" /></label>
+      <div class="gf-pick" id="gfPick"></div>
+      <div class="btnrow">
+        <button class="btn primary" id="gfSave">記録する</button>
+        <button class="btn" id="gfCancel">やめる</button>
+        <button class="btn danger" id="gfDel" hidden>消す</button>
+      </div>
+    </div>
+
+    <!-- ギフトのカレンダー -->
+    <div class="card gf-cal">
+      <div class="gf-calhead">
+        <button id="gfPrev" aria-label="前の月">‹</button>
+        <span id="gfMonthLabel"></span>
+        <button id="gfNext" aria-label="次の月">›</button>
+      </div>
+      <div class="gf-grid" id="gfGrid"></div>
+    </div>
+    <p class="note" style="text-align:center">カレンダーの日を押すと、スクショなしで記録したり、直したり消したりできます。<br />ギフトは朝4時に新しくなるので、0〜4時に読み取ったスクショは前の日のぶんになります。<br />スクショは読み取りに使うだけで、保存はしません。</p>
   </section>
 
   <!-- ===== 設定 ===== -->
@@ -666,7 +802,7 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
         <button class="btn" id="importBtn">📥 読み込む</button>
       </div>
       <p class="note">
-        日記とスクショ、おこづかい帳をぜんぶ1つのファイルにまとめて保存します。<br />
+        日記とスクショ、おこづかい帳、デイリーギフトの記録をぜんぶ1つのファイルにまとめて保存します。<br />
         ブラウザのデータを消したり、スマホを買い替えたりしても、このファイルがあれば元に戻せます。<br />
         <b>ときどき書き出して、写真フォルダやクラウドに置いておくのがおすすめ。</b>
       </p>
@@ -676,7 +812,7 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
     <div class="section">
       <h3>ぜんぶ消す</h3>
       <button class="btn danger" id="wipeBtn">🗑 日記をすべて削除</button>
-      <p class="note">この端末のブラウザに保存されている日記をすべて消します（おこづかい帳は消えません）。元に戻せないので、先に「書き出す」をしておくと安心です。</p>
+      <p class="note">この端末のブラウザに保存されている日記をすべて消します（おこづかい帳とデイリーギフトの記録は消えません）。元に戻せないので、先に「書き出す」をしておくと安心です。</p>
     </div>
 
     <p class="note" style="text-align:center;margin-top:30px">ポケスリダイアリー v1.0</p>
@@ -689,6 +825,7 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
   <button data-view="timeline"><span class="ico">📜</span><span class="lbl">タイムライン</span></button>
   <button data-view="calendar"><span class="ico">📅</span><span class="lbl">カレンダー</span></button>
   <button data-view="kakera"><span class="ico">💰</span><span class="lbl">おこづかい</span></button>
+  <button data-view="gift"><span class="ico">🎁</span><span class="lbl">ギフト</span></button>
   <button data-view="settings"><span class="ico">🎨</span><span class="lbl">色・設定</span></button>
 </nav>
 
@@ -721,6 +858,7 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
 <input type="file" id="fileInput" accept="image/*" multiple hidden />
 <input type="file" id="importInput" accept="application/json,.json" hidden />
 <input type="file" id="kkFileInput" accept="image/*" hidden />
+<input type="file" id="gfFileInput" accept="image/*" hidden />
 <div id="toast"></div>
 
 <script>
@@ -1038,6 +1176,7 @@ function showView(name) {
   if (name === 'calendar') renderCalendar();
   if (name === 'settings') renderSettings();
   if (name === 'kakera') renderKakera();
+  if (name === 'gift') renderGift();
   document.body.classList.toggle('kk-mode', name === 'kakera');   // おこづかい帳だけ薄紫に
 }
 document.querySelectorAll('.tabbar button').forEach((b) => {
@@ -1075,6 +1214,10 @@ function renderDay() {
   const mk = moonMarkOf(curDate);
   const note = mk && mk.near ? `（${{ full: '満月', new: '新月', first: '上弦', last: '下弦' }[mk.type]}の${mk.when}）` : '';
   $('#dayMoon').innerHTML = `<span class="moon ${mc}"></span>${mn}${note}`;
+  /* その日のデイリーギフト（🎁タブで記録したもの） */
+  const g = GIFT_BY_ID.get(gfLoad()[curDate]);
+  $('#dayGift').hidden = !g;
+  $('#dayGift').innerHTML = g ? `${gfIcon(g)}デイリーギフト：${gfName(g)}${g.rare ? ' 👑' : ''}` : '';
   $('#diaryText').value = curEntry.text || '';
   autosize();
   updateMeta();
@@ -1611,10 +1754,12 @@ function blobToDataURL(blob) {
 $('#exportBtn').addEventListener('click', async () => {
   const all = await dbGetAll();
   const kk = kkLoad();
-  if (!all.length && !kk.length) { toast('まだ日記がありません'); return; }
+  const gf = gfLoad();
+  const gfN = Object.keys(gf).length;
+  if (!all.length && !kk.length && !gfN) { toast('まだ日記がありません'); return; }
   toast('まとめています…', 4000);
-  /* kakera = おこづかい帳の記録（あとから足したもの。古いバックアップには入っていない） */
-  const out = { app: 'pksl-diary', version: 1, exportedAt: new Date().toISOString(), settings, entries: [], kakera: kk };
+  /* kakera = おこづかい帳の記録、gift = デイリーギフトの記録（どちらもあとから足したもの。古いバックアップには入っていない） */
+  const out = { app: 'pksl-diary', version: 1, exportedAt: new Date().toISOString(), settings, entries: [], kakera: kk, gift: gf };
   for (const e of all) {
     out.entries.push({
       date: e.date, text: e.text || '', updatedAt: e.updatedAt || 0,
@@ -1627,7 +1772,7 @@ $('#exportBtn').addEventListener('click', async () => {
   a.download = `pksl-diary-${todayKey()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-  toast(`${all.length}日分${kk.length ? `とおこづかい帳${kk.length}件` : ''}を書き出しました`);
+  toast(`${all.length}日分${kk.length ? `とおこづかい帳${kk.length}件` : ''}${gfN ? `とギフト${gfN}日分` : ''}を書き出しました`);
 });
 
 /* ----- バックアップの読み込み（同じ日付は置き換え、ほかはそのまま） ----- */
@@ -1640,7 +1785,15 @@ $('#importInput').addEventListener('change', async (e) => {
   try { data = JSON.parse(await f.text()); } catch { toast('このファイルは読めませんでした'); return; }
   if (!data || data.app !== 'pksl-diary' || !Array.isArray(data.entries)) { toast('ポケスリダイアリーのバックアップではないようです'); return; }
   const kkIn = Array.isArray(data.kakera) ? data.kakera.filter((r) => r && r.id && /^\d{4}-\d{2}-\d{2}$/.test(r.date)) : [];
-  if (!confirm(`${data.entries.length}日分の日記${kkIn.length ? `と、おこづかい帳${kkIn.length}件` : ''}を読み込みます。\n同じ日付の日記（同じおこづかい帳の記録）があれば、ファイルの内容で置き換わります。\nよろしいですか？`)) return;
+  /* デイリーギフト：「日付 → 知っている景品の id」だけを取り出す */
+  const gfIn = {};
+  if (data.gift && typeof data.gift === 'object') {
+    for (const [d, id] of Object.entries(data.gift)) if (/^\d{4}-\d{2}-\d{2}$/.test(d) && GIFT_BY_ID.has(id)) gfIn[d] = id;
+  }
+  const gfInN = Object.keys(gfIn).length;
+  if (!confirm(`${data.entries.length}日分の日記${kkIn.length ? `と、おこづかい帳${kkIn.length}件` : ''}${gfInN ? `と、ギフト${gfInN}日分` : ''}を読み込みます。\n同じ日付の日記（同じおこづかい帳の記録・同じ日のギフト）があれば、ファイルの内容で置き換わります。\nよろしいですか？`)) return;
+  /* デイリーギフト：同じ日付は置き換え、それ以外は足す */
+  if (gfInN) gfSaveAll(Object.assign(gfLoad(), gfIn));
   /* おこづかい帳：同じ記録（id）は置き換え、それ以外は足す */
   if (kkIn.length) {
     const ids = new Set(kkIn.map((r) => r.id));
@@ -1683,6 +1836,7 @@ $('#wipeBtn').addEventListener('click', async () => {
    9.3 ゆめのかけら おこづかい帳
    1件 = { id, date:'2026-10-20', kind, amount, exp, shards, maxed, memo, at }
      kind 'in'     … 睡眠リサーチでもらった。amount = かけら（カンストなら＋リサーチEXP）
+     kind 'katamari' … ゆめのかたまりを使って（砕いて）もらった。amount = もらったかけら（稼ぎに入れる）
      kind 'out'    … 使った。amount = 使ったかけら（正の数で持つ）
      kind 'skill'  … ゲームの手持ちが記録より多かった差。「ゆめのかけらゲット」スキルでもらった分とみなす（稼ぎに入れる）
      kind 'adjust' … ゲームの手持ちが記録より少なかったときの差（−）。古いデータには＋のものもある
@@ -1707,8 +1861,8 @@ function kkSaveAll(list) {
 const kkSigned = (r) => (r.kind === 'out' ? -r.amount : r.amount);
 /* リサーチEXP（かけらにならなかったぶん）の合計に足す量 */
 const kkExpGain = (r) => (r.kind === 'in' && !r.maxed ? r.exp || 0 : 0);
-/* 「稼ぎ」に入れる記録か（睡眠リサーチ と スキルでもらった分） */
-const kkIsEarn = (r) => r.kind === 'in' || r.kind === 'skill';
+/* 「稼ぎ」に入れる記録か（睡眠リサーチ・スキルでもらった分・ゆめのかたまり） */
+const kkIsEarn = (r) => r.kind === 'in' || r.kind === 'skill' || r.kind === 'katamari';
 /* 数を直せない記録か（手持ちとの差から自動で出したもの。日付とメモだけ直せる） */
 const kkIsAuto = (kind) => kind === 'adjust' || kind === 'skill';
 
@@ -1718,17 +1872,18 @@ let kkDateTouched = false; // 日付を自分で変えたか（変えたら勝�
 
 function kkSetKind(kind) {
   kkKind = kind;
-  /* 日付の初期値：リサーチ結果は起きた翌朝に入れることが多いので「もらった」は前日、「使った」は今日 */
+  /* 日付の初期値：リサーチ結果は起きた翌朝に入れることが多いので「リサーチ」は前日、「かたまり」「使った」は今日 */
   if (!kkEditing && !kkDateTouched) $('#kkDate').value = kind === 'in' ? addDays(todayKey(), -1) : todayKey();
   document.querySelectorAll('#kkKindSeg button').forEach((b) => b.classList.toggle('on', b.dataset.kind === kind));
   $('#kkInBox').hidden = kind !== 'in';
+  $('#kkKatamariBox').hidden = kind !== 'katamari';
   $('#kkOutBox').hidden = kind !== 'out';
   kkPreview();
 }
 /* 入力欄を空にして「新しく記録する」状態へ */
 function kkResetForm() {
   kkEditing = null;
-  $('#kkExp').value = ''; $('#kkShards').value = ''; $('#kkSpend').value = ''; $('#kkMemo').value = '';
+  $('#kkExp').value = ''; $('#kkShards').value = ''; $('#kkSpend').value = ''; $('#kkKatamari').value = ''; $('#kkMemo').value = '';
   kkDateTouched = false;   // 日付は下の kkSetKind で、種類に合わせて入れ直す
   $('#kkMaxed').checked = !!settings.kkMaxed;
   $('#kkSave').textContent = '記録する';
@@ -1742,6 +1897,11 @@ function kkPreview() {
   if (kkKind === 'out') {
     const v = toNum($('#kkSpend').value);
     el.innerHTML = v ? `手持ちから <span class="kk-minus">−${fmt(v)}</span>` : 'いくつ使ったか入れてください';
+    return;
+  }
+  if (kkKind === 'katamari') {
+    const v = toNum($('#kkKatamari').value);
+    el.innerHTML = v ? `ゆめのかたまりから <span class="kk-plus">+${fmt(v)}</span>` : 'もらったかけらの数を入れてください';
     return;
   }
   if (kkIsAuto(kkKind)) {
@@ -1767,6 +1927,7 @@ function renderKakera() {
     return {
       earn: rs.filter(kkIsEarn).reduce((s, r) => s + r.amount, 0),
       skill: rs.filter((r) => r.kind === 'skill').reduce((s, r) => s + r.amount, 0),
+      katamari: rs.filter((r) => r.kind === 'katamari').reduce((s, r) => s + r.amount, 0),
       spent: rs.filter((r) => r.kind === 'out').reduce((s, r) => s + r.amount, 0),
       exp: rs.reduce((s, r) => s + kkExpGain(r), 0),
     };
@@ -1780,6 +1941,7 @@ function renderKakera() {
     return `<div class="kk-cell"><div class="small muted">${label}</div>` +
       `<div class="kk-mid kk-plus">+${fmt(s.earn)}</div>` +
       `<div class="small muted">` + (s.skill ? `うちスキル <span class="kk-plus">+${fmt(s.skill)}</span><br>` : '') +
+      (s.katamari ? `うちかたまり <span class="kk-plus">+${fmt(s.katamari)}</span><br>` : '') +
       `使った <span class="kk-minus">−${fmt(s.spent)}</span>` +
       (s.exp ? `<br>リサーチEXP <span class="kk-exp">+${fmt(s.exp)}</span>` : '') + `</div></div>`;
   };
@@ -1831,6 +1993,9 @@ function renderKakera() {
       } else if (r.kind === 'out') {
         title = '🛒 ' + (r.memo ? '' : '使った');
         amt = `<span class="kk-minus">−${fmt(r.amount)}</span>`;
+      } else if (r.kind === 'katamari') {
+        title = '💠 ゆめのかたまり';
+        amt = `<span class="kk-plus">+${fmt(r.amount)}</span>`;
       } else if (r.kind === 'skill') {
         title = '✨ ゆめのかけらゲット';
         sub = 'スキルでもらった分（手持ちとの差）';
@@ -1861,6 +2026,8 @@ function kkEdit(id) {
   kkKind = r.kind;
   if (r.kind === 'in') {
     $('#kkExp').value = fmt(r.exp); $('#kkShards').value = fmt(r.shards); $('#kkMaxed').checked = !!r.maxed;
+  } else if (r.kind === 'katamari') {
+    $('#kkKatamari').value = fmt(r.amount);
   } else {
     $('#kkSpend').value = fmt(Math.abs(r.amount));
   }
@@ -1870,7 +2037,7 @@ function kkEdit(id) {
   $('#kkCancel').hidden = false; $('#kkDel').hidden = false;
   /* 手持ちとの差から出した記録は、日付とメモだけ直せる（数は手持ちをもう一度入れればよい） */
   $('#kkKindSeg').hidden = kkIsAuto(r.kind);
-  if (kkIsAuto(r.kind)) { $('#kkInBox').hidden = true; $('#kkOutBox').hidden = true; kkPreview(); }
+  if (kkIsAuto(r.kind)) { $('#kkInBox').hidden = true; $('#kkOutBox').hidden = true; $('#kkKatamariBox').hidden = true; kkPreview(); }
   else kkSetKind(r.kind);
   $('#kkOcrStatus').textContent = '';
   renderKakera();
@@ -1881,10 +2048,10 @@ $('#kkKindSeg').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (b) kkSetKind(b.dataset.kind);
 });
-['#kkExp', '#kkShards', '#kkSpend'].forEach((s) => $(s).addEventListener('input', kkPreview));
+['#kkExp', '#kkShards', '#kkSpend', '#kkKatamari'].forEach((s) => $(s).addEventListener('input', kkPreview));
 $('#kkDate').addEventListener('input', () => { kkDateTouched = true; });
 /* 打ち終わったら「26,637」のようにカンマを付けて見やすく */
-['#kkExp', '#kkShards', '#kkSpend'].forEach((s) => $(s).addEventListener('blur', (e) => {
+['#kkExp', '#kkShards', '#kkSpend', '#kkKatamari'].forEach((s) => $(s).addEventListener('blur', (e) => {
   if (e.target.value.trim()) e.target.value = fmt(toNum(e.target.value));
 }));
 /* カンストのチェックは覚えておく（毎回付け直さなくていいように）。直している最中の変更は覚えない */
@@ -1908,6 +2075,10 @@ $('#kkSave').addEventListener('click', () => {
     const v = toNum($('#kkSpend').value);
     if (!v) { toast('使ったかけらの数を入れてください'); return; }
     rec = { kind: 'out', amount: v };
+  } else if (kkKind === 'katamari') {
+    const v = toNum($('#kkKatamari').value);
+    if (!v) { toast('もらったかけらの数を入れてください'); return; }
+    rec = { kind: 'katamari', amount: v };
   } else {
     rec = { kind: kkKind, amount: old ? old.amount : 0 };
   }
@@ -1960,20 +2131,23 @@ $('#kkSetBal').addEventListener('click', () => {
 
 /* ----- スクショの読み取り（OCR = 画像の中の文字を読む仕組み） -----
    Tesseract.js という、ブラウザの中だけで動く読み取りの道具を使う。画像はどこにも送らない。
-   日記のほうでは使わないので、ボタンを押したときにはじめて読み込む（ふだんの起動を重くしないため）。 */
+   日記のほうでは使わないので、ボタンを押したときにはじめて読み込む（ふだんの起動を重くしないため）。
+   デイリーギフト（🎁タブ）の読み取りでも、この loadTesseract を使う。 */
+async function loadTesseract() {
+  if (window.Tesseract) return;
+  await new Promise((ok, ng) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    s.onload = ok;
+    s.onerror = () => { s.remove(); ng(new Error('読み取りの道具を読み込めませんでした。ネットにつながっているか確認してください。')); };
+    document.head.appendChild(s);
+  });
+}
 let kkWorkerP = null;
 function kkWorker() {
   if (!kkWorkerP) {
     kkWorkerP = (async () => {
-      if (!window.Tesseract) {
-        await new Promise((ok, ng) => {
-          const s = document.createElement('script');
-          s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
-          s.onload = ok;
-          s.onerror = () => ng(new Error('読み取りの道具を読み込めませんでした。ネットにつながっているか確認してください。'));
-          document.head.appendChild(s);
-        });
-      }
+      await loadTesseract();
       const w = await Tesseract.createWorker('eng');
       /* 数字とカンマだけを探させる。PSM 11 = 「バラバラに置かれた文字を拾う」読み方 */
       await w.setParameters({ tessedit_char_whitelist: '0123456789,', tessedit_pageseg_mode: '11' });
@@ -2043,6 +2217,317 @@ $('#kkFileInput').addEventListener('change', async (e) => {
     kkPreview();
     st.className = 'small ok';
     st.textContent = '✅ 読み取りました。ゲームの画面と数字が合っているか確かめてから「記録する」を押してください';
+  } catch (err) {
+    console.error(err);
+    st.className = 'small err';
+    st.textContent = err.message || '読み取りに失敗しました';
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ============================================================
+   9.4 デイリーギフトの記録（🎁タブ）
+   ショップで毎日1回もらえる「デイリーギフト」の中身を、1日1件記録する。
+   保存の形は { '2026-12-04': 'dia20', … }（日付 → 景品の id）。小さいので localStorage に置く。
+   景品の種類は ポケスリwiki「ショップ関連」（2026年11月時点）の表から。
+   ============================================================ */
+const GF_KEY = 'pksl-diary-gift';
+
+/* 景品のアイコン（自作のかんたんな絵。32×32 のます目で描く） */
+const gfBall = (top, mark = '') =>
+  `<circle cx="16" cy="16" r="13.5" fill="#f2b94b" stroke="#9a5a1c" stroke-width="1.5"/>` +
+  `<circle cx="16" cy="16" r="10.5" fill="#fff"/><path d="M5.5 16a10.5 10.5 0 0 1 21 0z" fill="${top}"/>${mark}` +
+  `<path d="M5.5 16h21" stroke="#4a3020" stroke-width="2"/><circle cx="16" cy="16" r="3.6" fill="#fff" stroke="#4a3020" stroke-width="2"/>`;
+const gfTicket = (fill, letter) =>
+  `<path d="M3 9h26v4.5a2.5 2.5 0 0 0 0 5V23H3v-4.5a2.5 2.5 0 0 0 0-5z" fill="${fill}" stroke="#8a5a0a" stroke-width="1.8" stroke-linejoin="round"/>` +
+  `<text x="16" y="20.5" text-anchor="middle" font-size="11" font-weight="800" fill="#6a3f00" font-family="system-ui,sans-serif">${letter}</text>`;
+const GF_ICON = {
+  dia: `<path d="M9 6h14l6 7-13 14L3 13z" fill="#8fe0fb" stroke="#2a6fb0" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 13h26M12 6l-3 7 7 14 7-14-3-7M16 6v7" fill="none" stroke="#2a6fb0" stroke-width="1.1" stroke-linejoin="round"/>`,
+  sable: gfBall('#e8463c'),
+  superSable: gfBall('#3d7be0', '<path d="M9 10.5l3 2M23 10.5l-3 2" stroke="#e8463c" stroke-width="2.4" stroke-linecap="round"/>'),
+  candy: `<path d="M9 16 3 10.5v11zM23 16l6-5.5v11z" fill="#f27fa8" stroke="#b5466e" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16" cy="16" r="8.5" fill="#f9c74f" stroke="#c0762a" stroke-width="1.8"/><path d="M16 11.3l1.4 2.9 3.1.4-2.3 2.1.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.1 3.1-.4z" fill="#fff"/>`,
+  whistle: `<path d="M3 12h15a8 8 0 1 1-7.9 9.3L10 17H3z" fill="#f5c542" stroke="#8a6414" stroke-width="1.8" stroke-linejoin="round"/><circle cx="18" cy="20" r="3" fill="#8a6414"/><circle cx="25" cy="7" r="3.6" fill="none" stroke="#666" stroke-width="1.8"/><path d="M22.5 9.5 20 12" stroke="#666" stroke-width="1.8"/>`,
+  /* かいふくのおこう：上が広い緑のつぼ。上の口から湯気、横にキラキラ */
+  incense: `<path d="M16 9.5c-1.6-2 1.6-3.2 0-6" fill="none" stroke="#b9dcc0" stroke-width="2" stroke-linecap="round"/><path d="M5 13c0 9 4.5 15 11 15s11-6 11-15z" fill="#4cc95a" stroke="#23803a" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="16" cy="13" rx="11" ry="3.6" fill="#a8eba0" stroke="#23803a" stroke-width="1.8"/><ellipse cx="16" cy="13" rx="3.6" ry="1.2" fill="#23803a"/><path d="M20.5 18.5l1 2.3 2.3 1-2.3 1-1 2.3-1-2.3-2.3-1 2.3-1z" fill="#fff"/><path d="M11 22l.5 1.1 1.1.5-1.1.5-.5 1.1-.5-1.1-1.1-.5 1.1-.5z" fill="#fff"/>`,
+  pillow: `<path d="M5 8.5c5-2 17-2 22 0 2 5 2 10 0 15-5 2-17 2-22 0-2-5-2-10 0-15z" fill="#fff" stroke="#2f8f3e" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 9.5c1.5 4.5 1.5 8.5 0 13M25.5 9.5c-1.5 4.5-1.5 8.5 0 13" fill="none" stroke="#6fd36a" stroke-width="3.2" stroke-linecap="round"/>`,
+  ticketS: gfTicket('#f7c948', 'S'),
+  ticketM: gfTicket('#f59e42', 'M'),
+  katamari: `<path d="M16 3l9 11-9 15-9-15z" fill="#f2c14e" stroke="#9a6b0e" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 14h18M16 3l-3 11 3 15 3-15z" fill="none" stroke="#9a6b0e" stroke-width="1.1" stroke-linejoin="round"/>`,
+};
+/* 景品の一覧（15通り）。n = 個数、multi = 同じ景品で個数ちがいがあるもの（アイコンに個数を出す）、
+   rare = 上の「レア6枠」に出すもの（wiki の集計で出る割合が 2% 以下のものから6つ） */
+const GIFTS = [
+  { id: 'dia10',    icon: 'dia',        name: 'ダイヤ',               n: 10,  multi: true },
+  { id: 'dia15',    icon: 'dia',        name: 'ダイヤ',               n: 15,  multi: true },
+  { id: 'dia20',    icon: 'dia',        name: 'ダイヤ',               n: 20,  multi: true },
+  { id: 'dia50',    icon: 'dia',        name: 'ダイヤ',               n: 50,  multi: true, rare: true },
+  { id: 'dia100',   icon: 'dia',        name: 'ダイヤ',               n: 100, multi: true, rare: true },
+  { id: 'sable1',   icon: 'sable',      name: 'ポケサブレ',           n: 1,   multi: true },
+  { id: 'sable2',   icon: 'sable',      name: 'ポケサブレ',           n: 2,   multi: true },
+  { id: 'sable3',   icon: 'sable',      name: 'ポケサブレ',           n: 3,   multi: true, rare: true },
+  { id: 'super',    icon: 'superSable', name: 'スーパーサブレ',       n: 1,   rare: true },
+  { id: 'whistle',  icon: 'whistle',    name: 'おてつだいホイッスル', n: 1,   rare: true },
+  { id: 'pillow',   icon: 'pillow',     name: 'げんきマクラ',         n: 1,   rare: true },
+  { id: 'incense',  icon: 'incense',    name: 'かいふくのおこう',     n: 1 },
+  { id: 'candy',    icon: 'candy',      name: 'ばんのうアメS',        n: 1 },
+  { id: 'ticketS',  icon: 'ticketS',    name: '食材チケットS',        n: 1 },
+  { id: 'ticketM',  icon: 'ticketM',    name: '食材チケットM',        n: 1 },
+  { id: 'katamari', icon: 'katamari',   name: 'ゆめのかたまりS',      n: 1 },
+];
+const GIFT_BY_ID = new Map(GIFTS.map((g) => [g.id, g]));
+/* レア6枠の並び（上の実績の左から） */
+const GF_RARE6 = ['dia100', 'dia50', 'whistle', 'pillow', 'super', 'sable3'];
+
+const gfName = (g) => `${g.name} ×${g.n}`;
+const gfIcon = (g) => `<span class="gf-ico" title="${gfName(g)}"><svg viewBox="0 0 32 32" aria-hidden="true">${GF_ICON[g.icon]}</svg>${g.multi ? `<b>×${g.n}</b>` : ''}</span>`;
+function gfLoad() {
+  try { const o = JSON.parse(localStorage.getItem(GF_KEY) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
+  catch { return {}; }
+}
+function gfSaveAll(map) {
+  try { localStorage.setItem(GF_KEY, JSON.stringify(map)); return true; }
+  catch { toast('保存できませんでした（ブラウザの保存場所がいっぱいかも）'); return false; }
+}
+/* ギフトは朝4時に新しくなるので、0〜4時は「前の日」のぶんとして扱う */
+function gfDefaultDate() {
+  const d = new Date();
+  if (d.getHours() < 4) d.setDate(d.getDate() - 1);
+  return toKey(d);
+}
+
+let gfY = new Date().getFullYear();   // カレンダーで見ている年
+let gfM = new Date().getMonth();      // カレンダーで見ている月（0〜11）
+let gfSel = null;                     // 「この日のギフト」で選んでいる景品の id
+
+/* ある期間（日付の先頭が prefix のもの。'2026' や '2026-12'）の、景品ごとの回数 */
+function gfCount(map, prefix) {
+  const cnt = new Map(GIFTS.map((g) => [g.id, 0]));
+  let days = 0;
+  for (const [date, id] of Object.entries(map)) {
+    if (!date.startsWith(prefix) || !cnt.has(id)) continue;
+    cnt.set(id, cnt.get(id) + 1);
+    days++;
+  }
+  return { cnt, days };
+}
+/* 「累計詳細」の中身：記録した日数、ダイヤ・ポケサブレの合計、15通りの回数と割合 */
+function gfListHTML(map, prefix) {
+  const { cnt, days } = gfCount(map, prefix);
+  if (!days) return '<div class="gf-tot">まだ記録がありません</div>';
+  const sum = (icon) => GIFTS.filter((g) => g.icon === icon).reduce((s, g) => s + g.n * cnt.get(g.id), 0);
+  let h = `<div class="gf-tot">記録した日 ${days}日 ／ もらったダイヤ 合計${fmt(sum('dia'))}個 ／ ポケサブレ 合計${fmt(sum('sable'))}個</div>`;
+  for (const g of GIFTS) {
+    const c = cnt.get(g.id);
+    h += `<div class="gf-line${c ? '' : ' zero'}${g.rare ? ' rare' : ''}">${gfIcon(g)}` +
+      `<span class="nm">${gfName(g)}</span><span class="ct">${c}回</span>` +
+      `<span class="pc">${c ? Math.round((c / days) * 100) + '%' : ''}</span></div>`;
+  }
+  return h;
+}
+
+function renderGift() {
+  const map = gfLoad();
+  const ym = `${gfY}-${pad(gfM + 1)}`;
+  /* 上の「レア6枠 実績」と「累計詳細」は、カレンダーで見ている年・月のもの */
+  const year = gfCount(map, String(gfY));
+  $('#gfRareYear').textContent = gfY;
+  $('#gfRare').innerHTML = GF_RARE6.map((id) => {
+    const g = GIFT_BY_ID.get(id), c = year.cnt.get(id);
+    return `<div class="gf-rare-cell${c ? ' hit' : ''}">${gfIcon(g)}<span class="cnt">${c}<small>回</small></span></div>`;
+  }).join('');
+  $('#gfYearLabel').textContent = `${gfY}年`;
+  $('#gfMonthLabel2').textContent = `${gfY}年${gfM + 1}月`;
+  $('#gfYearList').innerHTML = gfListHTML(map, String(gfY));
+  $('#gfMonthList').innerHTML = gfListHTML(map, ym);
+
+  /* カレンダー */
+  $('#gfMonthLabel').textContent = `${gfY}年 ${gfM + 1}月`;
+  const now = new Date();
+  $('#gfNext').disabled = gfY > now.getFullYear() || (gfY === now.getFullYear() && gfM >= now.getMonth());
+  const grid = $('#gfGrid');
+  grid.innerHTML = WD.map((w, i) => `<div class="wd${i === 0 ? ' sun' : i === 6 ? ' sat' : ''}">${w}</div>`).join('');
+  const first = new Date(gfY, gfM, 1).getDay();
+  const days = new Date(gfY, gfM + 1, 0).getDate();
+  const today = gfDefaultDate();
+  const formDate = $('#gfForm').hidden ? '' : $('#gfDate').value;
+  for (let i = 0; i < first; i++) grid.insertAdjacentHTML('beforeend', '<div class="gd blank"></div>');
+  for (let d = 1; d <= days; d++) {
+    const k = `${ym}-${pad(d)}`;
+    const g = GIFT_BY_ID.get(map[k]);
+    const b = document.createElement('button');
+    b.className = 'gd' + (g && g.rare ? ' rare' : '') + (k === today ? ' today' : '') + (k > today ? ' future' : '') + (k === formDate ? ' sel' : '');
+    b.innerHTML = `<span class="d">${d}</span>${g ? gfIcon(g) : ''}`;
+    b.setAttribute('aria-label', `${gfM + 1}月${d}日${g ? '：' + gfName(g) : ''}`);
+    if (k > today) b.disabled = true;
+    else b.addEventListener('click', () => gfOpenForm(k, map[k] || null));
+    grid.appendChild(b);
+  }
+  /* 最後の行のあまりを埋めて、表のます目をそろえる */
+  const rest = (7 - ((first + days) % 7)) % 7;
+  for (let i = 0; i < rest; i++) grid.insertAdjacentHTML('beforeend', '<div class="gd blank"></div>');
+}
+$('#gfPrev').addEventListener('click', () => { if (--gfM < 0) { gfM = 11; gfY--; } renderGift(); });
+$('#gfNext').addEventListener('click', () => { if (++gfM > 11) { gfM = 0; gfY++; } renderGift(); });
+
+/* 「この日のギフト」の欄を開く。id = はじめから選んでおく景品（読み取った景品や、すでに記録してある景品） */
+function gfOpenForm(date, id) {
+  gfSel = id;
+  $('#gfDate').value = date;
+  $('#gfForm').hidden = false;
+  gfRenderPick();
+  gfSyncForm();
+  renderGift();
+  $('#gfForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function gfCloseForm() {
+  $('#gfForm').hidden = true;
+  gfSel = null;
+  renderGift();
+}
+/* 15通りのボタン */
+function gfRenderPick() {
+  const box = $('#gfPick');
+  box.innerHTML = '';
+  for (const g of GIFTS) {
+    const b = document.createElement('button');
+    b.className = (g.rare ? 'rare' : '') + (g.id === gfSel ? ' on' : '');
+    b.innerHTML = `${gfIcon(g)}<span>${g.name}${g.multi ? ` ×${g.n}` : ''}</span>`;
+    b.addEventListener('click', () => { gfSel = g.id; gfRenderPick(); });
+    box.appendChild(b);
+  }
+}
+/* 選んだ日付にすでに記録があるか：あれば「直す」「消す」に */
+function gfSyncForm() {
+  const has = !!gfLoad()[$('#gfDate').value];
+  $('#gfSave').textContent = has ? '直す' : '記録する';
+  $('#gfDel').hidden = !has;
+}
+$('#gfDate').addEventListener('input', () => {
+  const v = $('#gfDate').value;
+  gfSyncForm();
+  /* 日付を別の月に変えたら、カレンダーもその月へ */
+  if (/^\d{4}-\d{2}-\d{2}$/.test(v)) { gfY = +v.slice(0, 4); gfM = +v.slice(5, 7) - 1; }
+  renderGift();
+});
+$('#gfSave').addEventListener('click', () => {
+  const date = $('#gfDate').value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('日付を入れてください'); return; }
+  if (!gfSel) { toast('もらった景品を選んでください'); return; }
+  const map = gfLoad();
+  const old = GIFT_BY_ID.get(map[date]);
+  if (old && map[date] !== gfSel && !confirm(`${fromKey(date).getMonth() + 1}/${fromKey(date).getDate()} は「${gfName(old)}」で記録してあります。\n「${gfName(GIFT_BY_ID.get(gfSel))}」に置き換えますか？`)) return;
+  map[date] = gfSel;
+  if (!gfSaveAll(map)) return;
+  toast(`${fromKey(date).getMonth() + 1}/${fromKey(date).getDate()} に「${gfName(GIFT_BY_ID.get(gfSel))}」を記録しました`);
+  $('#gfOcrStatus').textContent = '';
+  gfY = +date.slice(0, 4); gfM = +date.slice(5, 7) - 1;
+  gfCloseForm();
+});
+$('#gfCancel').addEventListener('click', () => { $('#gfOcrStatus').textContent = ''; gfCloseForm(); });
+$('#gfDel').addEventListener('click', () => {
+  const date = $('#gfDate').value;
+  const map = gfLoad();
+  if (!map[date] || !confirm('この日のギフトの記録を消しますか？')) return;
+  delete map[date];
+  gfSaveAll(map);
+  toast('消しました');
+  gfCloseForm();
+});
+
+/* ----- スクショの読み取り -----
+   ギフトを受け取った画面の「〇〇 x1を 獲得しました」の文字を、日本語の読み取りで読む。
+   （おこづかい帳と同じ Tesseract.js。画像はどこにも送らない。日本語の読み取りデータは初回だけネットから読み込む） */
+let gfWorkerP = null;
+function gfWorker() {
+  if (!gfWorkerP) {
+    gfWorkerP = (async () => {
+      await loadTesseract();
+      return Tesseract.createWorker('jpn');
+    })();
+    gfWorkerP.catch(() => { gfWorkerP = null; });   // 失敗したら次に押したときやり直す
+  }
+  return gfWorkerP;
+}
+/* 下ごしらえ：画面のまん中の白い枠のあたり（縦 y0〜y1 の割合）を切り出して、幅 600px にそろえ、白黒にする。
+   字はこげ茶なので「暗い所 = 黒、それ以外 = 白」にすると、アイコンや背景の色がほぼ消える */
+function gfCrop(img, y0r, y1r) {
+  const W = img.naturalWidth, H = img.naturalHeight;
+  const x0 = Math.round(W * 0.08), y0 = Math.round(H * y0r);
+  const w = Math.round(W * 0.84), h = Math.round(H * (y1r - y0r));
+  const scale = 600 / w;
+  const c = document.createElement('canvas');
+  c.width = 600; c.height = Math.round(h * scale);
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, x0, y0, w, h, 0, 0, c.width, c.height);
+  const im = ctx.getImageData(0, 0, c.width, c.height), p = im.data;
+  for (let i = 0; i < p.length; i += 4) {
+    const v = Math.max(p[i], p[i + 1], p[i + 2]) < 120 ? 0 : 255;
+    p[i] = p[i + 1] = p[i + 2] = v;
+  }
+  ctx.putImageData(im, 0, 0);
+  return c;
+}
+/* 読めた文字から景品を当てる。見つからなければ null、名前は分かったけど個数が分からなければ { hint } */
+function gfMatch(s) {
+  const q = (s.match(/x(\d+)を/) || s.match(/x(\d+)/) || [])[1];
+  const n = q ? parseInt(q, 10) : 0;
+  const pick = (base, list) => (list.includes(n) ? { id: base + n } : { hint: base === 'dia' ? 'ダイヤ' : 'ポケサブレ' });
+  if (/ダイヤ/.test(s)) return pick('dia', [10, 15, 20, 50, 100]);
+  if (/スーパー/.test(s)) return { id: 'super' };
+  if (/サブレ/.test(s)) return pick('sable', [1, 2, 3]);
+  if (/ホイッスル|おてつだい/.test(s)) return { id: 'whistle' };
+  if (/マクラ|げんき/.test(s)) return { id: 'pillow' };
+  if (/おこう|かいふく/.test(s)) return { id: 'incense' };
+  if (/ばんのう|アメ/.test(s)) return { id: 'candy' };
+  const t = s.match(/チケ(?:ッ|ツ)?ト?([SM5])/);
+  if (t) return { id: t[1] === 'M' ? 'ticketM' : 'ticketS' };
+  if (/かたまり/.test(s)) return { id: 'katamari' };
+  return null;
+}
+function gfParse(text) {
+  /* 空白を消し、「×」「X」などは x にそろえる */
+  const lines = text.split('\n').map((l) => l.replace(/\s+/g, '').replace(/[×✕Ｘｘ]/g, 'x')).filter(Boolean);
+  /* まず「〜を」の行（景品の名前の行）、だめなら全部つなげて探す（名前が2行に分かれたとき用） */
+  for (const l of [...lines.filter((x) => /を/.test(x)), lines.join('')]) {
+    const r = gfMatch(l);
+    if (r) return r;
+  }
+  return null;
+}
+$('#gfOcrBtn').addEventListener('click', () => $('#gfFileInput').click());
+$('#gfFileInput').addEventListener('change', async (e) => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  const st = $('#gfOcrStatus'), btn = $('#gfOcrBtn');
+  btn.disabled = true;
+  st.className = 'small muted';
+  st.textContent = '読み取りの準備中…（はじめての時は十数秒かかります）';
+  try {
+    const w = await gfWorker();
+    st.textContent = '読み取り中…';
+    const img = await loadImage(f);
+    /* まずは白い枠のあたり。見つからなければ、もっと広い範囲でもう一度 */
+    let r = null, text = '';
+    for (const [y0, y1] of [[0.36, 0.70], [0.15, 0.90]]) {
+      text = (await w.recognize(gfCrop(img, y0, y1))).data.text;
+      r = gfParse(text);
+      if (r && r.id) break;
+    }
+    console.log('[デイリーギフト] 読めた文字', text, r);
+    const date = gfDefaultDate();
+    gfY = +date.slice(0, 4); gfM = +date.slice(5, 7) - 1;
+    gfOpenForm(date, r && r.id ? r.id : null);
+    if (r && r.id) {
+      st.className = 'small ok';
+      st.textContent = `✅「${gfName(GIFT_BY_ID.get(r.id))}」と読み取りました。日付と景品が合っていたら「記録する」を押してください`;
+    } else {
+      st.className = 'small err';
+      st.textContent = r && r.hint
+        ? `「${r.hint}」までは読めましたが、個数が読めませんでした。下から選んでください`
+        : '景品の名前を読み取れませんでした。下から選んでください（ギフトを受け取った「獲得しました」の画面のスクショか確認してください）';
+    }
   } catch (err) {
     console.error(err);
     st.className = 'small err';
