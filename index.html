@@ -364,6 +364,8 @@ body.kk-mode[data-theme="light"] { --bg: color-mix(in srgb, var(--accent) 9%, #f
 .kk-mid { font-size: 20px; line-height: 1.4; }
 /* 今週の稼ぎと1日平均 */
 .kk-week { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; padding: 8px 6px; border: 1px dashed var(--line); border-radius: 12px; }
+/* 見出しが2行になっても、数字の高さがそろうように（数字を下にそろえる） */
+.kk-week > div { display: flex; flex-direction: column; justify-content: space-between; }
 .kk-plus { color: var(--ok); }
 .kk-minus { color: var(--danger); }
 .kk-exp { color: var(--exp); }
@@ -1952,11 +1954,17 @@ function renderKakera() {
   const wk = sumOf((dt) => dt >= monday && dt <= today);
   const days = wd + 1;
   const md = fromKey(monday);
+  /* 先週（先週の月曜〜日曜の7日間）の稼ぎと、1日あたりの平均（7日で割る） */
+  const lastMonday = addDays(monday, -7), lastSunday = addDays(monday, -1);
+  const lw = sumOf((dt) => dt >= lastMonday && dt <= lastSunday);
+  const lmd = fromKey(lastMonday), lsd = fromKey(lastSunday);
   $('#kkMonthSum').innerHTML =
     `<div class="kk-cols">${monthCell('先月の稼ぎ', pm)}${monthCell('今月の稼ぎ', ym)}</div>` +
     `<div class="kk-week">` +
       `<div><span class="small muted">今週（${md.getMonth() + 1}/${md.getDate()}〜）の稼ぎ</span><div class="kk-mid kk-plus">+${fmt(wk.earn)}</div></div>` +
       `<div><span class="small muted">1日あたり（${days}日分の平均）</span><div class="kk-mid kk-plus">+${fmt(Math.round(wk.earn / days))}</div></div>` +
+      `<div><span class="small muted">先週（${lmd.getMonth() + 1}/${lmd.getDate()}〜${lsd.getMonth() + 1}/${lsd.getDate()}）の稼ぎ</span><div class="kk-mid kk-plus">+${fmt(lw.earn)}</div></div>` +
+      `<div><span class="small muted">1日あたり（7日分の平均）</span><div class="kk-mid kk-plus">+${fmt(Math.round(lw.earn / 7))}</div></div>` +
     `</div>`;
 
   /* 記録の一覧（月ごと・新しい順） */
